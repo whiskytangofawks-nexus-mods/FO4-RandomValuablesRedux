@@ -1,4 +1,6 @@
 {"version":1,"steps":[
-{"copy":["RandomValuables_SWAP.ini","SCRIPTS","BeantownMags_SWAP.ini"]},
-{"compile":["RandomValuablesRedux.esp","ReducedValueCollectibles.esp"]}
+{"copy":["RandomValuables_SWAP.ini","SCRIPTS","BeantownMags_SWAP.ini","RandomValuablesFourville_SWAP.ini","RandomValuablesRedus-WastelandVentures.esp","RandomValuablesRedux - Vault4.esp","fomod"]},
+{"compile":["RandomValuablesRedux.esp","ReducedValueCollectibles.esp"]},
+{"command":["zip","-q","-r","-X","-FS","${source}/release.zip","."]},
+{"fomod":true}
 ]}

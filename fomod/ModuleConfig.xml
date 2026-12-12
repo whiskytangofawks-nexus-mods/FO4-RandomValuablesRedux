@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+	<moduleName>Random Valuables Redux</moduleName>
+	<requiredInstallFiles>
+		<file source="RandomValuablesRedux.esp" destination="RandomValuablesRedux.esp"/>
+		<file source="RandomValuables_SWAP.ini" destination="RandomValuables_SWAP.ini"/>
+		<folder source="SCRIPTS" destination="SCRIPTS"/>
+	</requiredInstallFiles>
+	<installSteps order="Explicit">
+		<installStep name="Options">
+			<optionalFileGroups order="Explicit">
+				<group name="Add-ons" type="SelectAny">
+					<plugins order="Explicit">
+						<plugin name="Reduced Valuables">
+							<description>Cuts bobbleheads' and magazines' value to 10%, and gives them a little weight. Needs DLCCoast.esm, DLCNukaWorld.esm, ClassicBobbleheads.esl.</description>
+							<files>
+								<file source="ReducedValueCollectibles.esp" destination="ReducedValueCollectibles.esp"/>
+							</files>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="NotUsable"/>
+									<patterns>
+										<pattern>
+											<dependencies operator="And">
+												<fileDependency file="DLCCoast.esm" state="Active"/>
+												<fileDependency file="DLCNukaWorld.esm" state="Active"/>
+												<fileDependency file="ClassicBobbleheads.esl" state="Active"/>
+											</dependencies>
+											<type name="Optional"/>
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Beantown Interiors - Disable Mags">
+							<description>Replaces The Beantown Interiors Project's magazines with a random chance of a vanilla magazine or a burnt one. Needs BTInteriors_Project.esp.</description>
+							<files>
+								<file source="BeantownMags_SWAP.ini" destination="BeantownMags_SWAP.ini"/>
+							</files>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="NotUsable"/>
+									<patterns>
+										<pattern>
+											<dependencies operator="And">
+												<fileDependency file="BTInteriors_Project.esp" state="Active"/>
+											</dependencies>
+											<type name="Optional"/>
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+				<group name="Patches" type="SelectAny">
+					<plugins order="Explicit">
+						<plugin name="Wasteland Venturers">
+							<description>Compatibility patch for Sim Settlements 2's Wasteland Venturers add-on pack. Needs SS2.esm, SS2WastelandVenturers.esp.</description>
+							<files>
+								<file source="RandomValuablesRedus-WastelandVentures.esp" destination="RandomValuablesRedus-WastelandVentures.esp"/>
+							</files>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="NotUsable"/>
+									<patterns>
+										<pattern>
+											<dependencies operator="And">
+												<fileDependency file="SS2.esm" state="Active"/>
+												<fileDependency file="SS2WastelandVenturers.esp" state="Active"/>
+											</dependencies>
+											<type name="Recommended"/>
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+						<plugin name="Fourville">
+							<description>Distributes Fourville's Vault 4 bobbleheads randomly, and adds their old spawn points to the pool of bobblehead spawn points. Needs Vault4.esp.</description>
+							<files>
+								<file source="RandomValuablesRedux - Vault4.esp" destination="RandomValuablesRedux - Vault4.esp"/>
+								<file source="RandomValuablesFourville_SWAP.ini" destination="RandomValuablesFourville_SWAP.ini"/>
+							</files>
+							<typeDescriptor>
+								<dependencyType>
+									<defaultType name="NotUsable"/>
+									<patterns>
+										<pattern>
+											<dependencies operator="And">
+												<fileDependency file="Vault4.esp" state="Active"/>
+											</dependencies>
+											<type name="Recommended"/>
+										</pattern>
+									</patterns>
+								</dependencyType>
+							</typeDescriptor>
+						</plugin>
+					</plugins>
+				</group>
+			</optionalFileGroups>
+		</installStep>
+	</installSteps>
+</config>
